@@ -12,13 +12,13 @@ We will demonstrate running on a local machine as well as in a VPC on AWS with i
 
 ## Application Architecture
 
-We have provided a sample dataset in `client/example.csv`. These data are articles about various topics, in `(title,text)` pairs. We will create an application that will allow users to upload arbitrary `text` and find the 10 most similiar articles using semantic search.
+We have provided a sample dataset in `client/example.csv`. These data are articles about various topics, in `(title,text)` pairs. We will create an application that will allow users to upload arbitrary `text` and find the 10 most similar articles using semantic search.
 
 The app server is built on FastAPI and exposes a both `/load` and `/search` endpoints. 
 
-The `/load` endpoint accepts a csv file with `(title, text)` representing a series of articles. On `/load`, we project the `text` into the embedding space with BERT running on DeepSparse. We then store each embedding in Milvus with a primary key `id` and store the `(id,title,text)` tripes in MySQL.
+The `/load` endpoint accepts a csv file with `(title, text)` representing a series of articles. On `/load`, we project the `text` into the embedding space with BERT running on DeepSparse. We then store each embedding in Milvus with a primary key `id` and store the `(id,title,text)` triples in MySQL.
 
-The `/search` endpoint enables clients to send `text` to the server. The app server sends the `text` to DeepSparse Server, which returns the embedding of the query. This embedding is sent to Milvus, which searches for the 10 most similiar vectors in the database and returns their `ids` to the app server. The app server then looks up the `(title,text)` in MySQL and returns them back to the client.
+The `/search` endpoint enables clients to send `text` to the server. The app server sends the `text` to DeepSparse Server, which returns the embedding of the query. This embedding is sent to Milvus, which searches for the 10 most similar vectors in the database and returns their `ids` to the app server. The app server then looks up the `(title,text)` in MySQL and returns them back to the client.
 
 As such, we can scale the app server, databases, and model service independently!
 
@@ -28,12 +28,12 @@ As such, we can scale the app server, databases, and model service independently
 
 #### Installation:
 - Milvus and Postgres are installed using Docker containers. [Install Docker](https://docs.docker.com/engine/install/) and [Docker Compose](https://docs.docker.com/compose/install/linux/).
-- DeepSparse is installed via PyPI. Create a virtual enviornment and run `pip install -r server/deepsparse-requirements.txt`.
-- The App Server is based on FastAPI. Create a virtual enviornment and run `pip install -r server/app-requirements.txt`.
+- DeepSparse is installed via PyPI. Create a virtual environment and run `pip install -r server/deepsparse-requirements.txt`.
+- The App Server is based on FastAPI. Create a virtual environment and run `pip install -r server/app-requirements.txt`.
 
 #### 1. Start Milvus
 
-Milvus has a convient `docker-compose` file which can be downloaded with `wget` that launches the necessary services needed for Milvus. 
+Milvus has a convenient `docker-compose` file which can be downloaded with `wget` that launches the necessary services needed for Milvus. 
 
 ``` bash
 cd server/database-server
@@ -54,7 +54,7 @@ docker run -p 3306:3306 -e MYSQL_ROOT_PASSWORD=123456 -d mysql:5.7
 
 #### 3. Start DeepSparse Server
 
-DeepSparse not only includes high performance runtime on CPUs, but also comes with tooling that simplify the process of adding inference to an application. Once example of this is the Server functionality, which makes it trivial to stand up a model service using DeepSparse.
+DeepSparse not only includes high performance runtime on CPUs, but also comes with tooling that simplify the process of adding inference to an application. One example of this is the Server functionality, which makes it trivial to stand up a model service using DeepSparse.
 
 We have provided a configuration file in `/server/deepsparse-server/server-config-deepsparse.yaml`, which sets up an embedding extraction endpoint running a sparse version of BERT from SparseZoo. You can edit this file to adjust the number of workers you want (this is the number of concurrent inferences that can occur). Generally, its a fine starting point to use `num_cores/2`.
 
@@ -217,7 +217,7 @@ sudo yum install git -y
 sudo git clone https://github.com/rsnm2/deepsparse-milvus.git
 ```
 
-Install App Requirements in a virutal enviornment.
+Install App Requirements in a virtual environment.
 ```bash
 python3 -m venv app-env
 source app-env/bin/activate
@@ -256,7 +256,7 @@ sudo yum install git -y
 git clone https://github.com/rsnm2/deepsparse-milvus.git
 ```
 
-Install App Requirements in a virutal enviornment.
+Install App Requirements in a virtual environment.
 ```bash
 python3 -m venv deepsparse-env
 source deepsparse-env/bin/activate
